@@ -116,7 +116,17 @@
 
     .section-block { margin-top: 64px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 24px; padding: 36px 28px; box-shadow: var(--shadow); }
     .section-kicker { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); text-align: center; }
-    .section-heading { font-family: 'Cormorant Garamond', serif; font-size: 2.15rem; font-weight: 600; color: var(--accent); text-align: center; margin-top: 4px; margin-bottom: 22px; }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 22px;
+    }
+    .section-heading br { content: ""; display: block; margin-top: 2px; }
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s ease; }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
 
@@ -214,7 +224,7 @@
 
     <section class="section-block reveal">
       <div class="section-kicker">Câu Chuyện Của Chúng Mình</div>
-      <h2 class="section-heading">Hành Trình 6 Năm Yêu Nhau</h2>
+      <h2 class="section-heading">Hành Trình<br />6 Năm Yêu Nhau</h2>
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-year">2021 — Những rung động đầu tiên</div>
@@ -233,7 +243,7 @@
 
     <section class="section-block reveal">
       <div class="section-kicker">Đếm Ngược</div>
-      <h2 class="section-heading">Chờ Đến Ngày Chung Đôi</h2>
+      <h2 class="section-heading">Chờ Đến Ngày<br />Chung Đôi</h2>
       <div class="countdown-row">
         <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Ngày</div></div>
         <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Giờ</div></div>
@@ -244,7 +254,7 @@
 
     <section class="section-block reveal">
       <div class="section-kicker">Album Kỷ Niệm</div>
-      <h2 class="section-heading">Khoảnh Khắc Của Tân &amp; Phượng</h2>
+      <h2 class="section-heading">Khoảnh Khắc Của<br />Tân &amp; Phượng</h2>
       <div class="gallery-grid">
         <div class="photo-box span-2"><img alt="NHT_6868" src="https://lh3.googleusercontent.com/d/1cKqNkCktojil_aRk8PuoMN_0dDL1WDGQ" /></div>
         <div class="photo-box"><img alt="NHT_3497" src="https://lh3.googleusercontent.com/d/1ENXLR9K0i9fhd31fykf6KE3bAcDhTQQn" /></div>
