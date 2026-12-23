@@ -120,10 +120,6 @@
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s ease; }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-    .family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: center; }
-    .family-col h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--accent); margin-bottom: 6px; }
-    .family-col p { font-size: 0.9rem; color: var(--ink); }
-
     .timeline { display: grid; gap: 18px; position: relative; padding-left: 20px; border-left: 1px solid var(--accent-soft); }
     .timeline-item { background: var(--bg-ivory); border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); }
     .timeline-year { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); }
@@ -154,14 +150,14 @@
     .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 10px; margin: 10px auto; display: block; }
 
     @media (max-width: 720px) {
-      .family-grid, .gallery-grid, .rsvp-layout { grid-template-columns: 1fr; }
+      .gallery-grid, .rsvp-layout { grid-template-columns: 1fr; }
       .photo-box.span-2 { grid-column: span 1; aspect-ratio: 4 / 5; }
       .countdown-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-<audio id="bgMusic" loop preload="auto" src="music.mp3"></audio>
+  <audio id="bgMusic" loop preload="auto" src="music.mp3"></audio>
 
   <div class="cover-screen" id="coverScreen">
     <div class="cover-frame">
@@ -199,28 +195,17 @@
     </section>
 
     <section class="section-block reveal">
-      <div class="section-kicker">Gia Đình Hai Bên</div>
-      <h2 class="section-heading">Lễ Thành Hôn &amp; Tiệc Cưới</h2>
-      <div class="family-grid">
-        <div class="family-col">
-          <h3>Nhà Trai</h3>
-          <p>Ông <strong>Nguyễn Văn Hiền</strong></p>
-          <p>Bà <strong>Nguyễn Thị Vày</strong></p>
-          <p style="margin-top:8px; color:var(--muted);">Chú rể: <strong>Nguyễn Duy Tân</strong> (Út Nam)</p>
-        </div>
-        <div class="family-col">
-          <h3>Nhà Gái</h3>
-          <p>Ông <strong>Bùi Xuân Sĩ</strong></p>
-          <p>Bà <strong>Trương Thị Ngọc Yến</strong></p>
-          <p style="margin-top:8px; color:var(--muted);">Cô dâu: <strong>Bùi Ánh Phượng</strong> (Trưởng Nữ)</p>
-        </div>
-      </div>
+      <div class="section-kicker">Hẹn Ngày Mình Gặp Gỡ</div>
+      <h2 class="section-heading">Tiệc Chung Vui</h2>
 
-      <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--line); text-align:center; font-size:0.9rem;">
-        <p><strong>Lễ Thành Hôn tại Tư Gia:</strong> 08:00 — Thứ Hai, 11.01.2027 <em>(04/12 Bính Ngọ)</em></p>
-        <p style="margin-top:6px;"><strong>Tiệc Chung Vui:</strong> 17:30 — Chủ Nhật, 10.01.2027 <em>(03/12 Bính Ngọ)</em></p>
-        <p style="margin-top:6px; color:var(--accent); font-weight:600;">QUINTER CENTRAL — Sảnh Sand Hill, Tầng 4, 86/4 Trần Phú, Nha Trang</p>
-        <div class="btn-row">
+      <div style="text-align:center; font-size:0.95rem; line-height:1.9;">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--accent); letter-spacing:0.06em;">QUINTER CENTRAL</p>
+        <p style="font-weight:600; color:var(--ink);">Sảnh Sand Hill — Tầng 4</p>
+        <p style="color:var(--muted);">86/4 Trần Phú, Nha Trang</p>
+        <p style="margin-top:12px; font-weight:600; color:var(--rose);">17:30 — Chủ Nhật, 10.01.2027</p>
+        <p style="font-size:0.86rem; color:var(--muted);"><em>(03/12 Bính Ngọ)</em></p>
+
+        <div class="btn-row" style="margin-top:18px;">
           <a class="btn-solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ti%E1%BB%87c+C%C6%B0%E1%BB%9Bi+Duy+T%C3%A2n+%26+%C3%81nh+Ph%C6%B0%E1%BB%A3ng&dates=20270110T103000Z/20270110T143000Z&location=Quinter+Central,+86/4+Tr%E1%BA%A7n+Ph%C3%BA,+Nha+Trang">+ Google Calendar</a>
           <a class="btn-outline" target="_blank" rel="noopener" href="https://maps.google.com/?q=Quinter+Central+86/4+Tran+Phu+Nha+Trang">Xem Bản Đồ</a>
         </div>
@@ -348,7 +333,6 @@
     scrollBtn.addEventListener('click', () => (autoScrollTimer ? stopAutoScroll() : startAutoScroll()));
     ['wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, () => { if (autoScrollTimer) stopAutoScroll(); }, { passive: true }));
 
-    // Safe Music with WebAudio fallback when Drive blocks direct streaming
     const audioEl = document.getElementById('bgMusic');
     const audioBtn = document.getElementById('audioToggleBtn');
     const toastEl = document.getElementById('toastMsg');
@@ -410,7 +394,7 @@
         stopFallbackSynth();
       } catch (_) {
         startFallbackSynth();
-        showToast('Drive chặn phát MP3 trực tiếp — đang phát giai điệu dự phòng an toàn.');
+        showToast('Đang phát giai điệu dự phòng an toàn.');
       }
     }
     audioEl.addEventListener('error', () => {
